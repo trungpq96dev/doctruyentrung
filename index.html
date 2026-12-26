@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>《厌术神匠》 Yếm Thuật Thần Tượng</title>
+  <link rel="stylesheet" href="./app.min.css?v=00ed3d92" />
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btnToc" class="icon-btn" type="button" title="Mục lục">☰ Mục lục</button>
+      <div id="brandTitle" class="brand">《厌术神匠》 Yếm Thuật Thần Tượng</div>
+    </div>
+    <div class="topbar-right">
+      <button id="btnPrevTop" class="nav-btn" type="button" title="Chương trước">← Trước</button>
+      <button id="btnNextTop" class="nav-btn" type="button" title="Chương sau">Sau →</button>
+      <button id="btnSettings" class="icon-btn" type="button" title="Tùy chỉnh đọc">Aa</button>
+    </div>
+  </header>
+
+  <!-- Settings Popover -->
+  <aside id="settingsPanel" class="settings-panel" aria-label="Tùy chỉnh hiển thị">
+    <div class="setting-row">
+      <span>Cỡ chữ</span>
+      <div class="stepper">
+        <button id="btnFontDec" type="button">A-</button>
+        <span id="fontSizeVal">19px</span>
+        <button id="btnFontInc" type="button">A+</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span>Giãn dòng</span>
+      <div class="stepper">
+        <button id="btnLineDec" type="button">-</button>
+        <span id="lineHeightVal">1.85</span>
+        <button id="btnLineInc" type="button">+</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span>Kiểu chữ</span>
+      <div class="pill-group">
+        <button type="button" data-font="serif">Serif</button>
+        <button type="button" data-font="sans">Sans</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span>Màu nền</span>
+      <div class="pill-group">
+        <button type="button" data-theme="dark">Tối</button>
+        <button type="button" data-theme="sepia">Giấy</button>
+        <button type="button" data-theme="green">Xanh</button>
+        <button type="button" data-theme="light">Sáng</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOC Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="tocDrawer" class="toc-drawer" aria-label="Danh sách chương">
+    <div class="toc-header">
+      <strong>Mục lục chương</strong>
+      <button id="btnCloseToc" class="icon-btn" type="button">✕</button>
+    </div>
+    <div class="toc-search-wrap">
+      <input id="tocSearch" type="search" placeholder="Tìm chương..." autocomplete="off" />
+    </div>
+    <div id="tocList" class="toc-list"></div>
+  </aside>
+
+  <main class="reader-main">
+    <div id="statusBanner" class="status-banner" hidden></div>
+    <div id="chapterTitleHost" class="title-host"></div>
+    <section id="chapterBodyHost" class="body-host" aria-label="Nội dung chương"></section>
+
+    <nav class="bottom-nav">
+      <button id="btnPrevBottom" class="nav-btn" type="button">← Chương trước</button>
+      <div id="progressInfo" class="progress-info"></div>
+      <button id="btnNextBottom" class="nav-btn" type="button">Chương sau →</button>
+    </nav>
+  </main>
+
+  <!-- Anti-DevTools Lock Overlay -->
+  <div id="shieldOverlay" class="shield-overlay" aria-hidden="true">
+    <div class="shield-card">
+      <div class="shield-icon">🔒</div>
+      <h2>Nội dung được bảo vệ</h2>
+      <p>Phát hiện công cụ nhà phát triển (DevTools) hoặc thao tác không được phép.<br />Vui lòng đóng DevTools để tiếp tục đọc truyện.</p>
+    </div>
+  </div>
+
+  <script src="./app.min.js?v=00ed3d92" defer></script>
+</body>
+</html>
