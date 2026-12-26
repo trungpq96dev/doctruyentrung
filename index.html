@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>《厌术神匠》 Yếm Thuật Thần Tượng</title>
+  <title>Private Reader</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./app.min.css?v=a0f81f06" />
+  <link rel="stylesheet" href="./app.min.css?v=588915a9" />
 </head>
 <body>
   <div id="readingProgress" class="reading-progress"></div>
 
-  <!-- Login Gate (shown until Google Sign-In completes) -->
+  <!-- Login Gate (neutral — zero book info shown before login) -->
   <section id="loginGate" class="login-gate">
     <div class="login-card">
-      <div class="login-badge">《厌术神匠》</div>
-      <h1>Yếm Thuật Thần Tượng</h1>
-      <p class="login-desc">Đăng nhập bằng tài khoản Google để đọc truyện và lưu tiến độ đọc của bạn.</p>
+      <div class="login-badge">Private Area</div>
+      <h1>Đăng nhập</h1>
+      <p class="login-desc">Khu vực riêng tư. Vui lòng đăng nhập bằng tài khoản Google để tiếp tục.</p>
       <button id="btnGoogleLogin" class="google-btn" type="button">
         <span class="google-g">G</span>
         <span>Đăng nhập bằng Google</span>
@@ -27,12 +27,25 @@
     </div>
   </section>
 
-  <!-- Main Reader App (hidden until signed in) -->
+  <!-- Pending Approval Gate (logged in but NOT yet activated as Pro) -->
+  <section id="pendingGate" class="login-gate" hidden>
+    <div class="login-card">
+      <div class="login-badge">Chờ kích hoạt</div>
+      <h1>Chưa có quyền truy cập</h1>
+      <p class="login-desc">Tài khoản của bạn chưa được quản trị viên kích hoạt. Vui lòng chờ duyệt để tiếp tục.</p>
+      <div class="pro-wall-email" style="margin-bottom: 18px;">Email: <strong id="pendingEmail"></strong></div>
+      <div>
+        <button id="btnPendingLogout" class="icon-btn" type="button">Đăng xuất</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Reader App (hidden until signed in AND Pro/Admin) -->
   <div id="appShell" hidden>
     <header class="topbar">
       <div class="topbar-left">
         <button id="btnToc" class="icon-btn" type="button" title="Mục lục">☰ Mục lục</button>
-        <div id="brandTitle" class="brand">《厌术神匠》 Yếm Thuật Thần Tượng</div>
+        <div id="brandTitle" class="brand"></div>
       </div>
       <div class="topbar-right">
         <button id="btnPrevTop" class="nav-btn" type="button" title="Chương trước">← Trước</button>
@@ -231,6 +244,6 @@
     </div>
   </div>
 
-  <script src="./app.min.js?v=a0f81f06" defer></script>
+  <script src="./app.min.js?v=588915a9" defer></script>
 </body>
 </html>
