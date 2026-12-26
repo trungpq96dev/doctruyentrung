@@ -8,83 +8,180 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./app.min.css?v=9c8e6fb4" />
+  <link rel="stylesheet" href="./app.min.css?v=5f0a3d6a" />
 </head>
 <body>
   <div id="readingProgress" class="reading-progress"></div>
 
-  <header class="topbar">
-    <div class="topbar-left">
-      <button id="btnToc" class="icon-btn" type="button" title="Mục lục">☰ Mục lục</button>
-      <div id="brandTitle" class="brand">《厌术神匠》 Yếm Thuật Thần Tượng</div>
+  <!-- Login Gate (shown until Google Sign-In completes) -->
+  <section id="loginGate" class="login-gate">
+    <div class="login-card">
+      <div class="login-badge">《厌术神匠》</div>
+      <h1>Yếm Thuật Thần Tượng</h1>
+      <p class="login-desc">Đăng nhập bằng tài khoản Google để đọc truyện và lưu tiến độ đọc của bạn.</p>
+      <button id="btnGoogleLogin" class="google-btn" type="button">
+        <span class="google-g">G</span>
+        <span>Đăng nhập bằng Google</span>
+      </button>
+      <div id="loginError" class="login-error" hidden></div>
     </div>
-    <div class="topbar-right">
-      <button id="btnPrevTop" class="nav-btn" type="button" title="Chương trước">← Trước</button>
-      <button id="btnNextTop" class="nav-btn" type="button" title="Chương sau">Sau →</button>
-      <button id="btnSettings" class="icon-btn" type="button" title="Tùy chỉnh đọc">Aa</button>
-    </div>
-  </header>
+  </section>
 
-  <!-- Settings Popover -->
-  <aside id="settingsPanel" class="settings-panel" aria-label="Tùy chỉnh hiển thị">
-    <div class="setting-row">
-      <span>Cỡ chữ</span>
-      <div class="stepper">
-        <button id="btnFontDec" type="button">A-</button>
-        <span id="fontSizeVal">19px</span>
-        <button id="btnFontInc" type="button">A+</button>
+  <!-- Main Reader App (hidden until signed in) -->
+  <div id="appShell" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnToc" class="icon-btn" type="button" title="Mục lục">☰ Mục lục</button>
+        <div id="brandTitle" class="brand">《厌术神匠》 Yếm Thuật Thần Tượng</div>
+      </div>
+      <div class="topbar-right">
+        <button id="btnPrevTop" class="nav-btn" type="button" title="Chương trước">← Trước</button>
+        <button id="btnNextTop" class="nav-btn" type="button" title="Chương sau">Sau →</button>
+        <button id="btnTtsToggle" class="icon-btn" type="button" title="Nghe truyện (Pro)">🔊 Nghe</button>
+        <button id="btnSettings" class="icon-btn" type="button" title="Tùy chỉnh đọc">Aa</button>
+        <button id="btnAdmin" class="icon-btn admin-btn" type="button" hidden title="Quản trị Pro">⚙ Quản trị</button>
+        <div class="user-pill" id="userPill">
+          <span id="userBadge" class="badge badge-free">FREE</span>
+          <button id="btnLogout" class="icon-btn" type="button" title="Đăng xuất">Thoát</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Edge TTS Audio Bar (Pro) -->
+    <div id="ttsBar" class="tts-bar" hidden>
+      <div class="tts-controls">
+        <button id="btnTtsPrev" type="button" title="Đoạn trước">⏮</button>
+        <button id="btnTtsPlay" type="button" class="btn-accent">▶ Nghe</button>
+        <button id="btnTtsStop" type="button" title="Dừng">⏹</button>
+        <button id="btnTtsNext" type="button" title="Đoạn sau">⏭</button>
+      </div>
+      <div class="tts-options">
+        <select id="ttsVoiceSelect" title="Chọn giọng đọc (khuyên dùng Microsoft HoaiMy / NamMinh trên Edge)"></select>
+        <select id="ttsRateSelect" title="Tốc độ đọc">
+          <option value="0.8">0.8x</option>
+          <option value="0.9">0.9x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.15">1.15x</option>
+          <option value="1.3">1.3x</option>
+          <option value="1.5">1.5x</option>
+          <option value="1.75">1.75x</option>
+          <option value="2">2.0x</option>
+        </select>
+        <span id="ttsProgressText" class="tts-progress">Sẵn sàng</span>
       </div>
     </div>
-    <div class="setting-row">
-      <span>Giãn dòng</span>
-      <div class="stepper">
-        <button id="btnLineDec" type="button">-</button>
-        <span id="lineHeightVal">1.85</span>
-        <button id="btnLineInc" type="button">+</button>
+
+    <!-- Settings Popover -->
+    <aside id="settingsPanel" class="settings-panel" aria-label="Tùy chỉnh hiển thị">
+      <div class="setting-row">
+        <span>Tài khoản</span>
+        <span id="settingsEmail" class="settings-email"></span>
+      </div>
+      <div class="setting-row">
+        <span>Cỡ chữ</span>
+        <div class="stepper">
+          <button id="btnFontDec" type="button">A-</button>
+          <span id="fontSizeVal">19px</span>
+          <button id="btnFontInc" type="button">A+</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span>Giãn dòng</span>
+        <div class="stepper">
+          <button id="btnLineDec" type="button">-</button>
+          <span id="lineHeightVal">1.85</span>
+          <button id="btnLineInc" type="button">+</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span>Kiểu chữ</span>
+        <div class="pill-group">
+          <button type="button" data-font="serif">Serif</button>
+          <button type="button" data-font="sans">Sans</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span>Màu nền</span>
+        <div class="pill-group">
+          <button type="button" data-theme="dark">Tối</button>
+          <button type="button" data-theme="sepia">Giấy</button>
+          <button type="button" data-theme="green">Xanh</button>
+          <button type="button" data-theme="light">Sáng</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- TOC Drawer -->
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="tocDrawer" class="toc-drawer" aria-label="Danh sách chương">
+      <div class="toc-header">
+        <strong>Mục lục chương</strong>
+        <button id="btnCloseToc" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="toc-search-wrap">
+        <input id="tocSearch" type="search" placeholder="Tìm chương..." autocomplete="off" />
+      </div>
+      <div id="tocList" class="toc-list"></div>
+    </aside>
+
+    <main class="reader-main">
+      <div id="statusBanner" class="status-banner" hidden></div>
+
+      <!-- Pro Paywall / Upgrade Notice -->
+      <div id="proWall" class="pro-wall" hidden>
+        <div class="pro-wall-icon">👑</div>
+        <h2 id="proWallTitle">Chương dành riêng cho tài khoản Pro</h2>
+        <p id="proWallDesc">Tài khoản của bạn hiện đang ở gói <strong>Free</strong> (đọc thử 2 chương đầu). Liên hệ quản trị viên để kích hoạt <strong>Pro</strong> — mở khóa toàn bộ chương và tính năng <strong>Nghe truyện giọng AI</strong>.</p>
+        <div class="pro-wall-email">Email tài khoản của bạn: <strong id="proWallEmail"></strong></div>
+      </div>
+
+      <div id="chapterTitleHost" class="title-host"></div>
+      <section id="chapterBodyHost" class="body-host" aria-label="Nội dung chương"></section>
+
+      <nav class="bottom-nav">
+        <button id="btnPrevBottom" class="nav-btn" type="button">← Chương trước</button>
+        <div id="progressInfo" class="progress-info"></div>
+        <button id="btnNextBottom" class="nav-btn" type="button">Chương sau →</button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Admin Pro Management Modal -->
+  <div id="adminModal" class="admin-modal" aria-label="Quản trị tài khoản Pro">
+    <div class="admin-dialog">
+      <div class="admin-header">
+        <strong>⚙ Quản trị tài khoản Pro</strong>
+        <div class="admin-header-actions">
+          <button id="btnAdminRefresh" type="button" class="btn-sm">↻ Làm mới</button>
+          <button id="btnCloseAdmin" type="button" class="btn-sm">✕</button>
+        </div>
+      </div>
+
+      <div class="admin-pre-box">
+        <input id="preEmailInput" type="email" placeholder="Kích hoạt trước theo Gmail (vd: banbe@gmail.com)" />
+        <select id="preDaysSelect">
+          <option value="30">+30 ngày</option>
+          <option value="90">+90 ngày</option>
+          <option value="forever" selected>Vĩnh viễn</option>
+        </select>
+        <button id="btnPreAdd" type="button" class="btn-accent">Kích hoạt</button>
+      </div>
+
+      <div class="admin-search-row">
+        <input id="adminSearch" type="search" placeholder="Tìm user theo email hoặc tên..." />
+      </div>
+
+      <div id="adminStatus" class="admin-status"></div>
+
+      <div class="admin-scroll">
+        <div class="admin-section-title">Người dùng đã đăng nhập</div>
+        <div id="adminUserList" class="admin-list"></div>
+
+        <div class="admin-section-title">Email kích hoạt trước (chưa login lần đầu)</div>
+        <div id="adminPreList" class="admin-list"></div>
       </div>
     </div>
-    <div class="setting-row">
-      <span>Kiểu chữ</span>
-      <div class="pill-group">
-        <button type="button" data-font="serif">Serif</button>
-        <button type="button" data-font="sans">Sans</button>
-      </div>
-    </div>
-    <div class="setting-row">
-      <span>Màu nền</span>
-      <div class="pill-group">
-        <button type="button" data-theme="dark">Tối</button>
-        <button type="button" data-theme="sepia">Giấy</button>
-        <button type="button" data-theme="green">Xanh</button>
-        <button type="button" data-theme="light">Sáng</button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- TOC Drawer -->
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="tocDrawer" class="toc-drawer" aria-label="Danh sách chương">
-    <div class="toc-header">
-      <strong>Mục lục chương</strong>
-      <button id="btnCloseToc" class="icon-btn" type="button">✕</button>
-    </div>
-    <div class="toc-search-wrap">
-      <input id="tocSearch" type="search" placeholder="Tìm chương..." autocomplete="off" />
-    </div>
-    <div id="tocList" class="toc-list"></div>
-  </aside>
-
-  <main class="reader-main">
-    <div id="statusBanner" class="status-banner" hidden></div>
-    <div id="chapterTitleHost" class="title-host"></div>
-    <section id="chapterBodyHost" class="body-host" aria-label="Nội dung chương"></section>
-
-    <nav class="bottom-nav">
-      <button id="btnPrevBottom" class="nav-btn" type="button">← Chương trước</button>
-      <div id="progressInfo" class="progress-info"></div>
-      <button id="btnNextBottom" class="nav-btn" type="button">Chương sau →</button>
-    </nav>
-  </main>
+  </div>
 
   <!-- Anti-DevTools Lock Overlay -->
   <div id="shieldOverlay" class="shield-overlay" aria-hidden="true">
@@ -95,6 +192,6 @@
     </div>
   </div>
 
-  <script src="./app.min.js?v=9c8e6fb4" defer></script>
+  <script src="./app.min.js?v=5f0a3d6a" defer></script>
 </body>
 </html>
