@@ -8,7 +8,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./app.min.css?v=c56291be" />
+  <link rel="stylesheet" href="./app.min.css?v=ccd3fdb4" />
+  <script>
+    // iOS 13-15 Safari compatibility polyfills
+    if (typeof globalThis === "undefined") { window.globalThis = window; }
+    if (!Object.hasOwn) {
+      Object.hasOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+    }
+    if (!String.prototype.replaceAll) {
+      String.prototype.replaceAll = function (s, r) {
+        return this.split(s).join(r);
+      };
+    }
+    if (!Array.prototype.at) {
+      Array.prototype.at = function (n) {
+        n = Math.trunc(n) || 0;
+        if (n < 0) n += this.length;
+        return n < 0 || n >= this.length ? undefined : this[n];
+      };
+    }
+    window.addEventListener("error", function (ev) {
+      var el = document.getElementById("loginError");
+      if (el && ev && ev.message) {
+        el.textContent = "Lỗi trình duyệt: " + ev.message;
+        el.hidden = false;
+      }
+    });
+  </script>
 </head>
 <body>
   <div id="readingProgress" class="reading-progress"></div>
@@ -244,6 +270,6 @@
     </div>
   </div>
 
-  <script src="./app.min.js?v=c56291be" defer></script>
+  <script src="./app.min.js?v=ccd3fdb4" defer></script>
 </body>
 </html>
