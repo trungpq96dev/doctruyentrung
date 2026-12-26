@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./app.min.css?v=5f0a3d6a" />
+  <link rel="stylesheet" href="./app.min.css?v=a0f81f06" />
 </head>
 <body>
   <div id="readingProgress" class="reading-progress"></div>
@@ -135,6 +135,14 @@
         <div class="pro-wall-email">Email tài khoản của bạn: <strong id="proWallEmail"></strong></div>
       </div>
 
+      <!-- Scheduled Chapter Countdown Wall -->
+      <div id="scheduleWall" class="pro-wall schedule-wall" hidden>
+        <div class="pro-wall-icon">⏳</div>
+        <h2 id="scheduleWallTitle">Chương sắp ra mắt</h2>
+        <p id="scheduleWallDesc">Chương này được lên lịch tự động mở khóa vào lúc <strong id="scheduleReleaseAt"></strong>.</p>
+        <div id="scheduleCountdown" class="countdown-box">--:--:--</div>
+      </div>
+
       <div id="chapterTitleHost" class="title-host"></div>
       <section id="chapterBodyHost" class="body-host" aria-label="Nội dung chương"></section>
 
@@ -146,39 +154,70 @@
     </main>
   </div>
 
-  <!-- Admin Pro Management Modal -->
-  <div id="adminModal" class="admin-modal" aria-label="Quản trị tài khoản Pro">
+  <!-- Admin Pro & Schedule Management Modal -->
+  <div id="adminModal" class="admin-modal" aria-label="Quản trị hệ thống">
     <div class="admin-dialog">
       <div class="admin-header">
-        <strong>⚙ Quản trị tài khoản Pro</strong>
+        <strong>⚙ Bảng Quản Trị</strong>
         <div class="admin-header-actions">
           <button id="btnAdminRefresh" type="button" class="btn-sm">↻ Làm mới</button>
           <button id="btnCloseAdmin" type="button" class="btn-sm">✕</button>
         </div>
       </div>
 
-      <div class="admin-pre-box">
-        <input id="preEmailInput" type="email" placeholder="Kích hoạt trước theo Gmail (vd: banbe@gmail.com)" />
-        <select id="preDaysSelect">
-          <option value="30">+30 ngày</option>
-          <option value="90">+90 ngày</option>
-          <option value="forever" selected>Vĩnh viễn</option>
-        </select>
-        <button id="btnPreAdd" type="button" class="btn-accent">Kích hoạt</button>
-      </div>
-
-      <div class="admin-search-row">
-        <input id="adminSearch" type="search" placeholder="Tìm user theo email hoặc tên..." />
+      <div class="admin-tabs">
+        <button id="tabBtnUsers" type="button" class="admin-tab active">👥 Tài khoản Pro</button>
+        <button id="tabBtnSchedule" type="button" class="admin-tab">📅 Lịch ra chương</button>
       </div>
 
       <div id="adminStatus" class="admin-status"></div>
 
-      <div class="admin-scroll">
-        <div class="admin-section-title">Người dùng đã đăng nhập</div>
-        <div id="adminUserList" class="admin-list"></div>
+      <!-- Tab 1: Users & Pro -->
+      <div id="adminTabUsers" class="admin-tab-pane">
+        <div class="admin-pre-box">
+          <input id="preEmailInput" type="email" placeholder="Kích hoạt trước theo Gmail (vd: banbe@gmail.com)" />
+          <select id="preDaysSelect">
+            <option value="30">+30 ngày</option>
+            <option value="90">+90 ngày</option>
+            <option value="forever" selected>Vĩnh viễn</option>
+          </select>
+          <button id="btnPreAdd" type="button" class="btn-accent">Kích hoạt</button>
+        </div>
 
-        <div class="admin-section-title">Email kích hoạt trước (chưa login lần đầu)</div>
-        <div id="adminPreList" class="admin-list"></div>
+        <div class="admin-search-row">
+          <input id="adminSearch" type="search" placeholder="Tìm user theo email hoặc tên..." />
+        </div>
+
+        <div class="admin-scroll">
+          <div class="admin-section-title">Người dùng đã đăng nhập</div>
+          <div id="adminUserList" class="admin-list"></div>
+
+          <div class="admin-section-title">Email kích hoạt trước (chưa login lần đầu)</div>
+          <div id="adminPreList" class="admin-list"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Chapter Release Schedule (8h/chapter + Public Now) -->
+      <div id="adminTabSchedule" class="admin-tab-pane" hidden>
+        <div class="admin-pre-box">
+          <label class="sched-label">Từ chương:
+            <select id="schedStartSelect"></select>
+          </label>
+          <label class="sched-label">Mỗi:
+            <input id="schedIntervalInput" type="number" min="1" max="168" value="8" class="sched-num" />
+            giờ/tập
+          </label>
+          <button id="btnBulkSchedule" type="button" class="btn-accent">⏱ Lên lịch</button>
+        </div>
+
+        <div class="admin-search-row sched-filter-row">
+          <input id="schedSearch" type="search" placeholder="Tìm chương..." />
+          <button id="btnSchedFilterPending" type="button" class="btn-sm">Chỉ hiện đang chờ mở</button>
+        </div>
+
+        <div class="admin-scroll">
+          <div id="adminScheduleList" class="admin-list"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -192,6 +231,6 @@
     </div>
   </div>
 
-  <script src="./app.min.js?v=5f0a3d6a" defer></script>
+  <script src="./app.min.js?v=a0f81f06" defer></script>
 </body>
 </html>
